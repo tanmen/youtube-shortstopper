@@ -356,6 +356,9 @@
     ui.again.addEventListener('click', () => {
       hideOverlay();
       stoppedId = '';
+      // 終端の位置を残したまま頭に戻すと、次の tick が player の内部ループと
+      // 取り違えて、押した直後にもう一度止めてしまう。
+      lastTime = 0;
       if (video) {
         video.currentTime = 0;
         video.play().catch(() => {});
